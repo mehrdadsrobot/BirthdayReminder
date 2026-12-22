@@ -19,7 +19,7 @@ import com.example.birthdayreminder.BirthdayViewModel
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun BirthdayListScreen(viewModel: BirthdayViewModel) {
-    val birthdays by viewModel.birthdays.collectAsState(initial = emptyList())
+    val birthdays by viewModel.allBirthdays.collectAsState(initial = emptyList())
     var showDialog by remember { mutableStateOf(false) }
 
     Scaffold(
@@ -77,7 +77,7 @@ fun BirthdayListScreen(viewModel: BirthdayViewModel) {
             AddBirthdayDialog(
                 onDismiss = { showDialog = false },
                 onConfirm = { name, month, day ->
-                    viewModel.add(name, month, day)
+                    viewModel.add(name, month, day, null)
                     showDialog = false
                 }
             )
