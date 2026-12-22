@@ -5,8 +5,9 @@ import androidx.room.Database
 import androidx.room.Room
 import androidx.room.RoomDatabase
 
-@Database(entities = [Birthday::class], version = 1)
+@Database(entities = [Birthday::class], version = 1, exportSchema = false)
 abstract class BirthdayDatabase : RoomDatabase() {
+
     abstract fun birthdayDao(): BirthdayDao
 
     companion object {
